@@ -294,7 +294,7 @@ int check_color(){
 
 //Minimax algorithm 
 // Author: Onna Okeke
-// External Source: 
+// External Source: GeekforGeeks - "Finding optimal move in Tic-Tac-Toe using minimax algorithm in game theory"
 int minimax(int depth, bool isMaximizing) {
     int result = check_winnner();
 
@@ -723,8 +723,6 @@ void show_message(const char* msg){
 // shows each reading and the result on the brain screen
 // reads one cell: straight to the centre, no sweep
 // returns true if the cell has the player's green mark
-// reads one cell: straight to the centre, no sweep
-// returns true if the cell has the player's green mark
 // Author: Brandon Choi
 bool read_cell_centre(int row, int col){
   int x = GRID_X_START + col * SMALL_X_CELL + SMALL_X_CELL / 2 - SENSOR_X_OFFSET;
@@ -807,7 +805,7 @@ int find_human_move(int &move_row, int &move_col){
           move_row = r;
           move_col = c;
 
-          board[r][c] = HUMAN; // G on the grid right away
+          //board[r][c] = HUMAN; // G on the grid right away
           show_message("Green found!");
           printf("green at row %d col %d\n", r, c);
           wait(500,msec);
@@ -858,6 +856,7 @@ void play_game(){
     }
 
     update_board(HUMAN, hr, hc);
+    show_message("Green found!");
     printf("human: row %d col %d\n", hr, hc);
     if (check_winnner() != -1) {
       break; // human's move ended the game
