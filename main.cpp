@@ -756,7 +756,7 @@ bool read_cell_centre(int row, int col){
   return green_count >= 5; // at least half the readings green
 }
 
-// Author: Brandon Choi
+// Author: Matthias Six
 void setMotors(){
   x_motor.setVelocity(X_SPEED, percent);
   y_motor.setVelocity(Y_SPEED, percent);
@@ -832,6 +832,8 @@ int find_human_move(int &move_row, int &move_col){
 // Author: Brandon Choi
 void play_game(){
   // start with an empty board
+  Brain.Timer.reset();
+  
   for (int r = 0; r < 3; r++) {
     for (int c = 0; c < 3; c++) {
       board[r][c] = EMPTY;
@@ -881,6 +883,7 @@ void play_game(){
   // game over
   int result = check_winnner();
   if (result == ROBOT) {
+    
     show_message("Robot wins!");
   } else if (result == HUMAN) {
     show_message("You win!");
@@ -889,6 +892,11 @@ void play_game(){
   }
   printf("game over: %d\n", result);
 
+  int total = Brain.Timer.time(seconds);
+  Brain.Screen.setCursor(4, 1);
+  Brain.Screen.print("Time %d:%02d", total / 60, total % 60);
+  printf("game time: %d s\n", total);
+  
   go_to(0, 0);
   home_x();
 }
